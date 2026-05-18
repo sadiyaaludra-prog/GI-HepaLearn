@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediScreen – Skrining Kesehatan GI-Hepatobilier</title>
+<style>
+/* ============================================================
+   MediScreen — Platform Skrining & Edukasi Kesehatan
+   Pure static HTML/CSS/JS · No external dependencies
+   ============================================================ */
+
+@font-face {
+  font-family: 'DisplaySerif';
+  src: local('Georgia'), local('Times New Roman');
+  font-weight: 700 900;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #FAF6EF;
+  --dark:      #1C110A;
+  --brown:     #5C3317;
+  --amber:     #C97D2E;
+  --amber-lt:  #F0B86A;
+  --amber-px:  #FBE8C4;
+  --teal:      #1A6060;
+  --teal-lt:   #2A9090;
+  --teal-px:   #D0EAEA;
+  --red:       #A92B1E;
+  --red-px:    #FCECEA;
+  --green:     #1A6640;
+  --green-px:  #D0EDD9;
+  --warn:      #8B6914;
+  --warn-px:   #FFF8DC;
+  --txt:       #1C110A;
+  --muted:     #7A5535;
+  --border:    rgba(92,51,23,.13);
+  --radius:    14px;
+  --shadow:    0 2px 16px rgba(28,17,10,.07);
+
+  /* System font stack — no external request */
+  --font-body:    'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: Georgia, 'Times New Roman', serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--txt);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--amber-px); }
+::-webkit-scrollbar-thumb { background: var(--amber); border-radius: 10px; }
+
+/* ============ HERO ============ */
+.hero {
+  background: var(--dark);
+  color: var(--bg);
+  padding: 60px 48px 54px;
+  position: relative;
+  overflow: hidden;
+}
+.orb1 {
+  position: absolute; top: -90px; right: -90px;
+  width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,125,46,.22) 0%, transparent 68%);
+  pointer-events: none;
+}
+.orb2 {
+  position: absolute; bottom: -70px; left: 4%;
+  width: 260px; height: 260px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(26,96,96,.18) 0%, transparent 68%);
+  pointer-events: none;
+}
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(201,125,46,.18);
+  border: 1px solid rgba(201,125,46,.35);
+  color: var(--amber-lt);
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 20px;
+  margin-bottom: 22px;
+}
+.badge-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--amber-lt);
+  animation: blink 1.8s infinite;
+}
+@keyframes blink {
+  0%,100% { opacity:1; transform:scale(1); }
+  50%      { opacity:.3; transform:scale(.65); }
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5.5vw, 60px);
+  font-weight: 900; line-height: 1.04;
+  letter-spacing: -1px; margin-bottom: 16px;
+  position: relative;
+}
+.hero h1 em { color: var(--amber); font-style: normal; }
+
+.hero-sub {
+  font-size: 14.5px; font-weight: 400;
+  color: rgba(250,246,239,.62);
+  max-width: 480px; line-height: 1.72;
+  margin-bottom: 36px; position: relative;
+}
+
+.hero-domain {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 1.5px;
+  color: rgba(250,246,239,.35);
+  margin-bottom: 6px;
+  position: relative;
+}
+
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; position: relative; }
+
+.btn {
+  padding: 11px 26px; border-radius: 26px;
+  font-family: var(--font-body); font-size: 13px; font-weight: 600;
+  cursor: pointer; border: none; letter-spacing: .2px;
+  transition: all .2s;
+}
+.btn-amber { background: var(--amber); color: var(--dark); }
+.btn-amber:hover {
+  background: var(--amber-lt); transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(201,125,46,.38);
+}
+.btn-ghost {
+  background: transparent;
+  border: 1.5px solid rgba(250,246,239,.25) !important;
+  color: var(--bg);
+}
+.btn-ghost:hover { background: rgba(250,246,239,.09); }
+
+/* ============ LAYOUT ============ */
+.wrap { max-width: 900px; margin: 0 auto; padding: 42px 22px 100px; }
+
+/* ============ TABBAR ============ */
+.tabbar {
+  display: flex; gap: 4px;
+  background: rgba(92,51,23,.08);
+  border-radius: 16px; padding: 5px;
+  margin-bottom: 38px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.tabbar::-webkit-scrollbar { height: 0; }
+
+.t {
+  flex: 1; min-width: 106px;
+  padding: 10px 14px; border: none;
+  background: transparent; border-radius: 12px;
+  font-family: var(--font-body); font-size: 12.5px; font-weight: 500;
+  color: var(--muted); cursor: pointer;
+  transition: all .2s; white-space: nowrap; text-align: center;
+}
+.t.on {
+  background: var(--dark); color: var(--bg);
+  box-shadow: 0 2px 10px rgba(28,17,10,.2);
+}
+.t:hover:not(.on) { background: rgba(92,51,23,.1); color: var(--txt); }
+
+/* ============ PANELS ============ */
+.panel { display: none; animation: fadeUp .35s ease; }
+.panel.on { display: block; }
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(10px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ============ TYPO ============ */
+.eyebrow {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--amber); margin-bottom: 7px;
+}
+.heading {
+  font-family: var(--font-display);
+  font-size: 26px; font-weight: 700;
+  margin-bottom: 24px; line-height: 1.22;
+}
+
+/* ============ CARD ============ */
+.card {
+  background: #fff; border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px 30px;
+  margin-bottom: 18px; box-shadow: var(--shadow);
+  transition: box-shadow .2s;
+}
+.card:hover { box-shadow: 0 6px 28px rgba(28,17,10,.1); }
+
+.card-head {
+  display: flex; align-items: center; gap: 13px;
+  margin-bottom: 14px;
+}
+.card-icon {
+  flex-shrink: 0;
+  font-size: 32px; opacity: .75;
+}
+.card-title {
+  font-weight: 700; font-size: 15px; margin-bottom: 3px;
+}
+.card-desc {
+  font-size: 13px; color: var(--muted); line-height: 1.5;
+}
+
+/* ============ QUIZ ============ */
+.prog-bar {
+  height: 5px; border-radius: 10px;
+  background: rgba(92,51,23,.1);
+  margin-bottom: 32px; overflow: hidden;
+}
+.prog-fill {
+  height: 100%; background: linear-gradient(90deg, var(--amber), var(--teal));
+  border-radius: 10px; transition: width .3s ease;
+  width: 0%;
+}
+
+.sec-label {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--amber); margin: 36px 0 24px 0;
+  padding-bottom: 12px; border-bottom: 1px solid var(--border);
+}
+
+.qcard {
+  background: #fff; border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px;
+  margin-bottom: 16px; box-shadow: var(--shadow);
+  transition: all .2s;
+}
+.qcard:hover { box-shadow: 0 4px 20px rgba(28,17,10,.08); }
+
+.qno {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--amber); margin-bottom: 10px;
+}
+
+.qtxt {
+  font-size: 14px; font-weight: 600;
+  color: var(--txt); margin-bottom: 18px; line-height: 1.5;
+}
+
+.qopts {
+  display: grid; gap: 10px;
+}
+
+.qopt {
+  background: #f8f5f0; border: 2px solid transparent;
+  border-radius: 10px; padding: 12px 16px;
+  font-family: var(--font-body); font-size: 13px;
+  cursor: pointer; transition: all .2s;
+  display: flex; align-items: center; gap: 12px;
+  text-align: left;
+}
+.qopt:hover {
+  background: var(--amber-px); border-color: var(--amber);
+}
+.qopt.picked {
+  background: var(--dark); color: var(--bg);
+  border-color: var(--dark);
+}
+
+.qscore {
+  flex-shrink: 0; width: 28px; height: 28px;
+  border-radius: 50%; background: rgba(0,0,0,.1);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 12px;
+}
+.qopt.picked .qscore {
+  background: rgba(250,246,239,.3);
+}
+
+.qlabel {
+  flex: 1; font-size: 13px; line-height: 1.4;
+}
+
+.submit-btn, .reset-btn {
+  width: 100%; padding: 14px;
+  border-radius: 12px; border: none;
+  font-family: var(--font-body); font-size: 14px; font-weight: 700;
+  cursor: pointer; margin-top: 28px;
+  transition: all .2s;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, var(--amber), var(--amber-lt));
+  color: var(--dark);
+}
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(201,125,46,.35);
+}
+
+.reset-btn {
+  background: var(--teal); color: var(--bg);
+}
+.reset-btn:hover {
+  background: var(--teal-lt);
+  transform: translateY(-2px);
+}
+
+/* ============ RESULT ============ */
+.result {
+  display: none;
+  background: #fff; border-radius: 20px;
+  padding: 48px 36px; text-align: center;
+  border: 2px solid var(--border);
+  margin: 32px 0;
+  animation: popIn .4s cubic-bezier(.34,.1,.68,.55);
+}
+.result.vis { display: block; }
+
+@keyframes popIn {
+  0% { transform: scale(.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.result.low { border-color: var(--green); background: linear-gradient(135deg, #fff 0%, var(--green-px) 100%); }
+.result.mid { border-color: var(--warn); background: linear-gradient(135deg, #fff 0%, var(--warn-px) 100%); }
+.result.high { border-color: var(--amber); background: linear-gradient(135deg, #fff 0%, var(--amber-px) 100%); }
+.result.emer { border-color: var(--red); background: linear-gradient(135deg, #fff 0%, var(--red-px) 100%); }
+
+.r-score {
+  font-family: var(--font-display);
+  font-size: 72px; font-weight: 900;
+  color: var(--dark); line-height: 1;
+  margin-bottom: 6px;
+}
+
+.r-of {
+  font-size: 12px; color: var(--muted);
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.r-cat {
+  font-size: 24px; font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.result.low .r-cat { color: var(--green); }
+.result.mid .r-cat { color: var(--warn); }
+.result.high .r-cat { color: var(--amber); }
+.result.emer .r-cat { color: var(--red); }
+
+.r-desc {
+  font-size: 14px; line-height: 1.6;
+  color: var(--txt); margin-bottom: 32px;
+  max-width: 600px; margin-left: auto; margin-right: auto;
+}
+
+.r-recs {
+  text-align: left; margin-bottom: 32px;
+}
+.r-recs h5 {
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--amber); margin-bottom: 14px;
+}
+.r-recs ul {
+  list-style: none; margin: 0; padding: 0;
+}
+.r-recs li {
+  padding: 10px 0 10px 28px;
+  position: relative; font-size: 13px;
+  line-height: 1.5; color: var(--txt);
+  border-bottom: 1px solid var(--border);
+}
+.r-recs li:before {
+  content: '✓'; position: absolute; left: 0;
+  font-weight: 700; color: var(--teal);
+}
+.r-recs li:last-child { border-bottom: none; }
+
+/* ============ DISCLAIMER ============ */
+.disclaimer {
+  background: var(--warn-px); border-left: 4px solid var(--warn);
+  padding: 16px 20px; border-radius: 8px;
+  font-size: 12px; line-height: 1.6;
+  color: var(--txt); margin-top: 32px;
+}
+
+/* ============ FOOTER ============ */
+footer {
+  text-align: center;
+  padding: 36px 22px; font-size: 12px;
+  color: var(--muted); border-top: 1px solid var(--border);
+  margin-top: 60px; line-height: 1.7;
+}
+footer strong { color: var(--dark); }
+footer a { color: var(--amber); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 640px) {
+  .hero { padding: 40px 24px; }
+  .hero h1 { font-size: 32px; }
+  .wrap { padding: 28px 16px 60px; }
+  .tabbar { flex-wrap: nowrap; }
+  .t { min-width: 90px; font-size: 11px; }
+  .card { padding: 20px; }
+  .qcard { padding: 18px; }
+  .result { padding: 32px 20px; }
+  .r-score { font-size: 56px; }
+  .r-cat { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==============================
+     HERO
+     ============================== -->
+<div class="hero">
+  <div class="orb1"></div>
+  <div class="orb2"></div>
+  <div style="position: relative; z-index: 1;">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Platform Pendidikan Kesehatan
+    </div>
+    <h1>Skrining Kesehatan <em>Gastrointestinal</em></h1>
+    <p class="hero-sub">Deteksi dini gejala dan faktor risiko penyakit gastrointestinal dan hepatobilier melalui kuesioner terstruktur berbasis klinis.</p>
+    <div class="hero-domain">www.mediscreen.id</div>
+    <div class="hero-cta">
+      <button class="btn btn-amber" onclick="go('quiz')">Mulai Skrining</button>
+      <button class="btn btn-ghost" onclick="go('edukasi')">Pelajari Lebih Lanjut</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==============================
+     MAIN CONTENT
+     ============================== -->
+<div class="wrap">
+
+  <!-- TABBAR -->
+  <div class="tabbar">
+    <button class="t on" id="t-edukasi" onclick="go('edukasi')">Edukasi</button>
+    <button class="t" id="t-klasifikasi" onclick="go('klasifikasi')">Klasifikasi</button>
+    <button class="t" id="t-tatalaksana" onclick="go('tatalaksana')">Manajemen</button>
+    <button class="t" id="t-waspada" onclick="go('waspada')">Tanda Waspada</button>
+    <button class="t" id="t-quiz" onclick="go('quiz')">Skrining</button>
+  </div>
+
+  <!-- PANEL: EDUKASI -->
+  <div class="panel on" id="p-edukasi">
+    <div class="eyebrow">Pengetahuan Dasar</div>
+    <h2 class="heading">Memahami Kesehatan Gastrointestinal & Hepatobilier</h2>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon">🔬</div>
+        <div>
+          <div class="card-title">Apa itu Sistem GI-Hepatobilier?</div>
+          <div class="card-desc">
+            Sistem gastrointestinal (GI) mencakup keseluruhan saluran pencernaan dari mulut hingga anus, sedangkan sistem hepatobilier meliputi hati, saluran empedu, dan kantong empedu. Kedua sistem ini bekerja sama mengatur pencernaan, penyerapan nutrisi, dan detoksifikasi.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon">⚕️</div>
+        <div>
+          <div class="card-title">Mengapa Deteksi Dini Penting?</div>
+          <div class="card-desc">
+            Banyak penyakit GI-hepatobilier pada tahap awal menunjukkan gejala ringan atau bahkan asimtomatik. Deteksi dini memungkinkan intervensi lebih cepat sebelum berkembang menjadi kondisi serius yang memerlukan penanganan lebih invasif dan mahal.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon">📊</div>
+        <div>
+          <div class="card-title">Prevalensi Penyakit di Indonesia</div>
+          <div class="card-desc">
+            Hepatitis B dan C masih menjadi beban kesehatan masyarakat Indonesia. Penyakit hati kronis, kanker kolorektal, dan gangguan fungsional GI terus meningkat seiring perubahan gaya hidup dan usia populasi.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon">🏥</div>
+        <div>
+          <div class="card-title">Kapan Perlu Konsultasi Dokter?</div>
+          <div class="card-desc">
+            Jika Anda mengalami gangguan pencernaan persisten (>2 minggu), perubahan pola BAB, nyeri perut yang tidak hilang, atau kuning pada mata/kulit, segera konsultasikan ke dokter. Jangan mengandalkan self-diagnosis atau obat tradisional tanpa saran profesional.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL: KLASIFIKASI -->
+  <div class="panel" id="p-klasifikasi">
+    <div class="eyebrow">Pengetahuan Klinis</div>
+    <h2 class="heading">Klasifikasi Penyakit GI-Hepatobilier</h2>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon">🔴</div>
+        <div>
+          <div class="card-title">Gangguan Fungsional</div>
+          <div class="card-desc">
+            Sindrom iritasi usus (IBS), dispepsia fungsional, dan reflux gastroesofageal (GERD) adalah gangguan yang tidak menunjukkan kelainan struktural pada imaging atau endoskopi, namun menyebabkan gejala bermakna dan mengurangi kualitas hidup.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon">🟡</div>
+        <div>
+          <div class="card-title">Penyakit Inflamasi</div>
+          <div class="card-desc">
+            Gastritis erosif, inflammatory bowel disease (IBD) seperti Crohn dan ulcerative colitis, serta hepatitis (viral, autoimun, atau alkoholik) melibatkan reaksi inflamasi yang dapat menyebabkan kerusakan jaringan dan komplikasi serius jika tidak ditangani.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon">🟠</div>
+        <div>
+          <div class="card-title">Penyakit Degeneratif & Metabolik</div>
+          <div class="card-desc">
+            Fatty liver disease (NAFLD/AFLD), sirosis hati, pankreatitis kronis, dan penyakit batu empedu termasuk kondisi kronik yang berkembang perlahan-lahan, sering tanpa gejala awal, namun dapat menjadi life-threatening jika progresif.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon">🔴</div>
+        <div>
+          <div class="card-title">Keganasan (Malignancy)</div>
+          <div class="card-desc">
+            Kanker kolorektal, kanker lambung, kanker esofagus, dan hepatocellular carcinoma (HCC) adalah kondisi serius yang memerlukan deteksi dini untuk hasil terapeutik optimal. Screening berdasarkan risiko sangat dianjurkan.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL: TATALAKSANA -->
+  <div class="panel" id="p-tatalaksana">
+    <div class="eyebrow">Prinsip Penanganan</div>
+    <h2 class="heading">Manajemen Awal Penyakit GI-Hepatobilier</h2>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon">🎯</div>
+        <div>
+          <div class="card-title">1. Anamnesis & Pemeriksaan Fisik Mendalam</div>
+          <div class="card-desc">
+            Dokter akan menggali riwayat gejala secara detail, faktor risiko, riwayat penyakit keluarga, penggunaan obat-obatan, dan pemeriksaan fisik menyeluruh terutama palpasi abdomen, inspeksi untuk ikterus, dan pemeriksaan per rektal jika relevan.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon">🔬</div>
+        <div>
+          <div class="card-title">2. Pemeriksaan Penunjang Laboratorium</div>
+          <div class="card-desc">
+            Tes fungsi hati (LFT: SGOT, SGPT, bilirubin, albumin), hitung darah lengkap (CBC), dan serology (HBsAg, Anti-HCV) adalah standar awal. Pemeriksaan lanjutan seperti fibro scan, biopsi, atau marker tumor dapat dilakukan berdasarkan klinis.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon">📸</div>
+        <div>
+          <div class="card-title">3. Pencitraan (Imaging)</div>
+          <div class="card-desc">
+            USG abdomen adalah pemeriksaan first-line yang non-invasif, akurat untuk menilai hati, saluran empedu, pankreas, dan usus. CT abdomen atau MRI dapat ditambahkan untuk delineasi lebih baik terutama dalam suspek keganasan.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon">🔭</div>
+        <div>
+          <div class="card-title">4. Endoskopi Diagnostik & Terapeutik</div>
+          <div class="card-desc">
+            UGIE (atas) atau kolonoskopi (bawah) memungkinkan visualisasi langsung mucosa, biopsi, atau tindakan terapeutik. Indikasi harus jelas untuk menghindari prosedur yang tidak perlu namun tetap tidak menunda diagnosis pada yang berisiko.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-icon">💊</div>
+        <div>
+          <div class="card-title">5. Terapi Farmakologi & Lifestyle</div>
+          <div class="card-desc">
+            Pengobatan disesuaikan dengan diagnosis. Modifikasi gaya hidup (diet, exercise, hindari alkohol, manajemen stres) adalah pilar utama. Obat adjunctive seperti PPI, antasida, prokinetig, atau agen antiviral diberikan sesuai indikasi spesifik.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL: WASPADA -->
+  <div class="panel" id="p-waspada">
+    <div class="eyebrow">Red Flags</div>
+    <h2 class="heading">Tanda Bahaya yang Memerlukan Evaluasi Segera</h2>
+
+    <div class="card" style="border-left: 4px solid var(--red); background: var(--red-px);">
+      <div class="card-head">
+        <div class="card-icon">🚨</div>
+        <div>
+          <div class="card-title">Gejala Akut Berat</div>
+          <div class="card-desc">
+            <strong>Nyeri perut tiba-tiba dan berat</strong> yang tidak tertahankan, <strong>muntah terus-menerus</strong> yang tidak bisa ditahan, atau <strong>perdarahan saluran cerna</strong> (feses hitam/berdarah, muntah darah) memerlukan penanganan IGD segera. Kondisi ini bisa menunjukkan perforasi, pankreatitis akut, atau perdarahan aktif.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-left: 4px solid var(--red); background: var(--red-px);">
+      <div class="card-head">
+        <div class="card-icon">⚠️</div>
+        <div>
+          <div class="card-title">Tanda Decompensasi Hati</div>
+          <div class="card-desc">
+            <strong>Ikterus progresif</strong> (kuning pada mata dan kulit), <strong>asites</strong> (perut membuncit dengan cairan), <strong>ensefalopati hati</strong> (kebingungan, perubahan mental), atau <strong>varises esofagus berdarah</strong> adalah tanda sirosis atau gagal hati yang memerlukan ICU-level care.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-left: 4px solid var(--red); background: var(--red-px);">
+      <div class="card-head">
+        <div class="card-icon">🔴</div>
+        <div>
+          <div class="card-title">Tanda Keganasan</div>
+          <div class="card-desc">
+            <strong>Penurunan berat badan drastis</strong> tanpa sebab (>10% dalam 1-2 bulan), <strong>benjol perut yang teraba</strong>, <strong>anemia progresif</strong>, atau <strong>gejala menetap >4 minggu</strong> meski sudah diobati memerlukan pemeriksaan kanker (fibro endoscopy, imaging, tumor marker).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-left: 4px solid var(--amber); background: var(--amber-px);">
+      <div class="card-head">
+        <div class="card-icon">⏰</div>
+        <div>
+          <div class="card-title">Gejala Kronis yang Progresif</div>
+          <div class="card-desc">
+            Meskipun tidak akut, gejala kronis yang memburuk seperti diare persisten, malabsorbsi, nyeri kronis yang mengganggu aktivitas, atau gangguan fungsi hati yang meningkat harus dievaluasi secara menyeluruh oleh spesialis untuk mencegah komplikasi jangka panjang.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL: QUIZ -->
+  <div class="panel" id="p-quiz">
+    <div class="eyebrow">Alat Skrining Klinis</div>
+    <h2 class="heading">Kuesioner Skrining GI-Hepatobilier</h2>
+    <p style="font-size: 14px; color: var(--muted); margin-bottom: 32px; line-height: 1.6;">
+      Kuesioner ini menggabungkan gejala klinis (Seksi 1) dan faktor risiko (Seksi 2) untuk menghasilkan skor risiko awal. Nilai berkisar 0–30. <strong>Hasil ini adalah skrining awal saja dan tidak menggantikan konsultasi dokter spesialis.</strong>
+    </p>
+
+    <div class="prog-bar">
+      <div class="prog-fill" id="progBar"></div>
+    </div>
+
+    <div id="quizForm">
+      <div class="sec-label">SEKSI 1 · Gejala Klinis (Skor Maks 18)</div>
+
+      <div class="qcard">
+        <div class="qno">Pertanyaan 01</div>
+        <div class="qtxt">Apakah Anda mengalami nyeri atau ketidaknyamanan perut dalam 3 bulan terakhir?</div>
+        <div class="qopts">
+          <button class="qopt" data-q="1" data-v="0"><div class="qscore">0</div><div class="qlabel">Tidak sama sekali</div></button>
+          <button class="qopt" data-q="1" data-v="1"><div class="qscore">1</div><div class="qlabel">Jarang, hanya 1-2 kali</div></button>
+          <button class="qopt" data-q="1" data-v="2"><div class="qscore">2</div><div class="qlabel">Sesekali, 1-2 minggu sekali</div></button>
+          <button class="qopt" data-q="1" data-v="3"><div class="qscore">3</div><div class="qlabel">Sering, hampir setiap hari</div></button>
+        </div>
+      </div>
+
+      <div class="qcard">
+        <div class="qno">Pertanyaan 02</div>
+        <div class="qtxt">Apakah Anda pernah mengalami perubahan pola buang air besar (BAB) yang menetap?</div>
+        <div class="qopts">
+          <button class="qopt" data-q="2" data-v="0"><div class="qscore">0</div><div class="qlabel">Tidak ada perubahan</div></button>
+          <button class="qopt" data-q="2" data-v="1"><div class="qscore">1</div><div class="qlabel">Sesekali berubah, tapi normal kembali</div></button>
+          <button class="qopt" data-q="2" data-v="2"><div class="qscore">2</div><div class="qlabel">Perubahan menetap (lebih sering atau lebih jarang)</div></button>
+          <button class="qopt" data-q="2" data-v="3"><div class="qscore">3</div><div class="qlabel">Diare persisten atau sembelit berat >2 minggu</div></button>
+        </div>
+      </div>
+
+      <div class="qcard">
+        <div class="qno">Pertanyaan 03</div>
+        <div class="qtxt">Apakah ada darah pada feses atau terdapat feses berdarah dalam tiga bulan terakhir?</div>
+        <div class="qopts">
+          <button class="qopt" data-q="3" data-v="0"><div class="qscore">0</div><div class="qlabel">Tidak ada</div></button>
+          <button class="qopt" data-q="3" data-v="1"><div class="qscore">1</div><div class="qlabel">Mungkin ada, tapi samar dan jarang</div></button>
+          <button class="qopt" data-q="3" data-v="2"><div class="qscore">2</div><div class="qlabel">Ada darah bercampur feses beberapa kali</div></button>
+          <button class="qopt" data-q="3" data-v="3"><div class="qscore">3</div><div class="qlabel">Ada darah terang atau darah gelap (feses hitam) berulang</div></button>
+        </div>
+      </div>
+
+      <div class="qcard">
+        <div class="qno">Pertanyaan 04</div>
+        <div class="qtxt">Apakah Anda sering mengalami mual, muntah, atau perut kembung?</div>
+        <div class="qopts">
+          <button class="qopt" data-q="4" data-v="0"><div class="qscore">0</div><div class="qlabel">Tidak</div></button>
+          <button class="qopt" data-q="4" data-v="1"><div class="qscore">1</div><div class="qlabel">Jarang, 1-2 kali sebulan</div></button>
+          <button class="qopt" data-q="4" data-v="2"><div class="qscore">2</div><div class="qlabel">Cukup sering, 1-2 minggu sekali</div></button>
+          <button class="qopt" data-q="4" data-v="3"><div class="qscore">3</div><div class="qlabel">Sering, hampir setiap hari</div></button>
+        </div>
+      </div>
+
+      <div class="qcard">
+        <div class="qno">Pertanyaan 05</div>
+        <div class="qtxt">Apakah Anda pernah mengalami kuning pada mata atau kulit (ikterus)?</div>
+        <div class="qopts">
+          <button class="qopt" data-q="5" data-v="0"><div class="qscore">0</div><div class="qlabel">Tidak pernah</div></button>
+          <button class="qopt" data-q="5" data-v="1"><div class="qscore">1</div><div class="qlabel">Pernah, tapi sudah hilang dan jarang</div></button>
+          <button class="qopt" data-q="5" data-v="2"><div class="qscore">2</div><div class="qlabel">Pernah beberapa kali, tapi sekarang mulai berkurang</div></button>
+          <button class="qopt" data-q="5" data-v="3"><div class="qscore">3</div><div class="qlabel">Ada sekarang atau sering berulang</div></button>
+        </div>
+      </div>
+
+      <div class="qcard">
+        <div class="qno">Pertanyaan 06</div>
+        <div class="qtxt">Apakah Anda mengalami penurunan nafsu makan dan/atau penurunan berat badan yang tidak disengaja?</div>
+        <div class="qopts">
+          <button class="qopt" data-q="6" data-v="0"><div class="qscore">0</div><div class="qlabel">Tidak</div></button>
+          <button class="qopt" data-q="6" data-v="1"><div class="qscore">1</div><div class="qlabel">Sedikit berkurang, &lt;3 kg dalam 3 bulan</div></button>
+          <button class="qopt" data-q="6" data-v="2"><div class="qscore">2</div><div class="qlabel">Cukup bermakna, 3–5 kg dalam 3 bulan</div></button>
+          <button class="qopt" data-q="6" data-v="3"><div class="qscore">3</div><div class="qlabel">Berat, &gt;5 kg tanpa sebab yang jelas</div></button>
+        </div>
+      </div>
+
+      <div class="sec-label">SEKSI 2 · Faktor Risiko (Skor Maks 12)</div>
+
+      <div class="qcard">
+        <div class="qno">Pertanyaan 07</div>
+        <div class="qtxt">Apakah Anda memiliki riwayat hepatitis B atau C (terinfeksi atau diketahui sebagai carrier)?</div>
+        <div class="qopts">
+          <button class="qopt" data-q="7" data-v="0"><div class="qscore">0</div><div class="qlabel">Tidak / Tidak tahu</div></button>
+          <button class="qopt" data-q="7" data-v="3"><div class="qscore">3</div><div class="qlabel">Ya, sudah didiagnosis dokter</div></button>
+        </div>
+      </div>
+
+      <div class="qcard">
+        <div class="qno">Pertanyaan 08</div>
+        <div class="qtxt">Apakah Anda mengonsumsi alkohol secara rutin (&gt;14 unit/minggu untuk pria, &gt;7 unit/minggu untuk wanita)?</div>
+        <div class="qopts">
+          <button class="qopt" data-q="8" data-v="0"><div class="qscore">0</div><div class="qlabel">Tidak pernah</div></button>
+          <button class="qopt" data-q="8" data-v="1"><div class="qscore">1</div><div class="qlabel">Sesekali (acara sosial)</div></button>
+          <button class="qopt" data-q="8" data-v="2"><div class="qscore">2</div><div class="qlabel">Rutin, masih di bawah batas</div></button>
+          <button class="qopt" data-q="8" data-v="3"><div class="qscore">3</div><div class="qlabel">Rutin, melebihi batas yang direkomendasikan</div></button>
+        </div>
+      </div>
+
+      <div class="qcard">
+        <div class="qno">Pertanyaan 09</div>
+        <div class="qtxt">Apakah Anda memiliki riwayat diabetes mellitus, obesitas (IMT &gt;27), atau sindrom metabolik?</div>
+        <div class="qopts">
+          <button class="qopt" data-q="9" data-v="0"><div class="qscore">0</div><div class="qlabel">Tidak ada</div></button>
+          <button class="qopt" data-q="9" data-v="1"><div class="qscore">1</div><div class="qlabel">Salah satu kondisi ada</div></button>
+          <button class="qopt" data-q="9" data-v="2"><div class="qscore">2</div><div class="qlabel">Dua atau lebih kondisi ada</div></button>
+        </div>
+      </div>
+
+      <div class="qcard">
+        <div class="qno">Pertanyaan 10</div>
+        <div class="qtxt">Apakah ada anggota keluarga inti (orang tua, saudara kandung) yang menderita kanker kolorektal, HCC, atau penyakit hati kronis?</div>
+        <div class="qopts">
+          <button class="qopt" data-q="10" data-v="0"><div class="qscore">0</div><div class="qlabel">Tidak ada</div></button>
+          <button class="qopt" data-q="10" data-v="2"><div class="qscore">2</div><div class="qlabel">Ada, 1 orang</div></button>
+          <button class="qopt" data-q="10" data-v="3"><div class="qscore">3</div><div class="qlabel">Ada, lebih dari 1 orang</div></button>
+        </div>
+      </div>
+
+      <div class="qcard">
+        <div class="qno">Pertanyaan 11</div>
+        <div class="qtxt">Apakah Anda menggunakan obat jangka panjang yang berpotensi hepatotoksik (paracetamol dosis tinggi, methotrexate, isoniazid, atau obat herbal tidak terstandar)?</div>
+        <div class="qopts">
+          <button class="qopt" data-q="11" data-v="0"><div class="qscore">0</div><div class="qlabel">Tidak</div></button>
+          <button class="qopt" data-q="11" data-v="1"><div class="qscore">1</div><div class="qlabel">Ya, dengan pengawasan dokter secara rutin</div></button>
+          <button class="qopt" data-q="11" data-v="2"><div class="qscore">2</div><div class="qlabel">Ya, tanpa pengawasan dokter yang rutin</div></button>
+        </div>
+      </div>
+
+      <button class="submit-btn" onclick="submitQ()">🔍 Hitung Hasil Skor Saya</button>
+    </div>
+
+    <!-- RESULT BOX -->
+    <div class="result" id="resultBox">
+      <div class="r-score" id="rScore">—</div>
+      <div class="r-of">Total Skor dari 30</div>
+      <div class="r-cat"  id="rCat">—</div>
+      <div class="r-desc" id="rDesc">—</div>
+      <div class="r-recs" id="rRecs"></div>
+      <button class="reset-btn" onclick="resetQ()">↺ Ulangi Kuesioner</button>
+    </div>
+
+    <div class="disclaimer">
+      ⚠️ <strong>Disclaimer:</strong> Kuesioner ini adalah alat skrining awal berbasis gejala dan faktor risiko. Hasil tidak dapat menggantikan anamnesis, pemeriksaan fisik, dan pemeriksaan penunjang oleh dokter. Jika ragu atau skor tinggi, segera konsultasikan kondisi Anda ke tenaga kesehatan terdekat.
+    </div>
+
+  </div><!-- /panel quiz -->
+
+</div><!-- /wrap -->
+
+<!-- ==============================
+     FOOTER
+     ============================== -->
+<footer>
+  <strong>MediScreen</strong> — Platform Skrining & Edukasi Kesehatan Gastrointestinal–Hepatobilier<br>
+  <em>Untuk kepentingan pendidikan medis · Bukan pengganti konsultasi medis profesional</em>
+</footer>
+
+<!-- ==============================
+     JAVASCRIPT — pure vanilla, zero external deps
+     ============================== -->
+<script>
+/* ---- Navigation ---- */
+const TABS = ['edukasi','klasifikasi','tatalaksana','waspada','quiz'];
+
+function go(name) {
+  TABS.forEach(n => {
+    document.getElementById('t-' + n).classList.toggle('on', n === name);
+    document.getElementById('p-' + n).classList.toggle('on', n === name);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---- Quiz ---- */
+const ans = {};
+const TOTAL = 11;
+
+document.querySelectorAll('.qopt').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var q = this.dataset.q;
+    document.querySelectorAll('.qopt[data-q="' + q + '"]')
+            .forEach(function(b){ b.classList.remove('picked'); });
+    this.classList.add('picked');
+    ans[q] = parseInt(this.dataset.v, 10);
+    document.getElementById('progBar').style.width =
+      (Object.keys(ans).length / TOTAL * 100) + '%';
+  });
+});
+
+function submitQ() {
+  var done = Object.keys(ans).length;
+  if (done < TOTAL) {
+    alert('Mohon jawab semua pertanyaan terlebih dahulu.\n(' + done + '/' + TOTAL + ' sudah dijawab)');
+    return;
+  }
+  var score = Object.values(ans).reduce(function(a,b){ return a+b; }, 0);
+  var cat, desc, recs, cls;
+
+  if (score <= 5) {
+    cls  = 'low';
+    cat  = 'Risiko Rendah';
+    desc = 'Gejala dan faktor risiko minimal. Kondisi gastrointestinal dan hepatobilier Anda kemungkinan dalam keadaan baik saat ini.';
+    recs = [
+      'Pertahankan gaya hidup sehat dan diet seimbang',
+      'Pemeriksaan kesehatan rutin minimal 1 tahun sekali',
+      'Hindari alkohol dan obat hepatotoksik tanpa resep dokter',
+      'Pastikan vaksinasi hepatitis A & B sudah lengkap'
+    ];
+  } else if (score <= 13) {
+    cls  = 'mid';
+    cat  = 'Risiko Sedang';
+    desc = 'Terdapat gejala atau faktor risiko yang perlu dievaluasi lebih lanjut. Kemungkinan ada gangguan fungsional atau awal penyakit organik.';
+    recs = [
+      'Konsultasikan ke dokter umum atau spesialis penyakit dalam',
+      'Pemeriksaan darah: fungsi hati (SGOT, SGPT, bilirubin, albumin)',
+      'USG abdomen untuk evaluasi hati, kandung empedu, dan pankreas',
+      'Modifikasi gaya hidup: kurangi lemak jenuh, alkohol, dan stres'
+    ];
+  } else if (score <= 22) {
+    cls  = 'high';
+    cat  = 'Risiko Tinggi';
+    desc = 'Gejala dan faktor risiko signifikan. Evaluasi medis menyeluruh sangat direkomendasikan dalam waktu dekat untuk menyingkirkan kemungkinan penyakit serius.';
+    recs = [
+      'Segera konsultasikan ke dokter spesialis gastroenterologi-hepatologi',
+      'Lab lengkap: LFT, CBC, HBsAg, Anti-HCV, AFP (jika ada risiko HCC)',
+      'USG abdomen + CT scan bila diperlukan secara klinis',
+      'Pertimbangkan endoskopi (UGIE/kolonoskopi) sesuai indikasi',
+      'Jangan tunda evaluasi — deteksi dini sangat menentukan prognosis'
+    ];
+  } else {
+    cls  = 'emer';
+    cat  = 'PERLU EVALUASI SEGERA';
+    desc = 'Skor sangat tinggi. Kombinasi gejala berat dan faktor risiko multipel mengindikasikan kemungkinan penyakit serius yang memerlukan penanganan cepat.';
+    recs = [
+      'Segera kunjungi IGD rumah sakit terdekat',
+      'Jangan tunda — penyakit hepatobilier berat dapat berkembang sangat cepat',
+      'Bawa daftar lengkap obat yang sedang dikonsumsi',
+      'Informasikan riwayat penyakit keluarga secara detail kepada dokter'
+    ];
+  }
+
+  document.getElementById('quizForm').style.display = 'none';
+  var rb = document.getElementById('resultBox');
+  rb.className = 'result vis ' + cls;
+  document.getElementById('rScore').textContent = score;
+  document.getElementById('rCat').textContent   = cat;
+  document.getElementById('rDesc').textContent  = desc;
+  document.getElementById('rRecs').innerHTML    =
+    '<h5>Rekomendasi</h5><ul>' +
+    recs.map(function(r){ return '<li>' + r + '</li>'; }).join('') +
+    '</ul>';
+  rb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetQ() {
+  Object.keys(ans).forEach(function(k){ delete ans[k]; });
+  document.querySelectorAll('.qopt').forEach(function(b){ b.classList.remove('picked'); });
+  document.getElementById('progBar').style.width = '0%';
+  document.getElementById('quizForm').style.display = 'block';
+  document.getElementById('resultBox').className = 'result';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
